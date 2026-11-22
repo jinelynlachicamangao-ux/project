@@ -249,6 +249,10 @@ body {
     color: #7c8fb8;
 }
 
+.signup-box .form-message {
+    color: #ff9b9b;
+}
+
 .signup-box input[type="submit"],
 .login-box input[type="submit"] {
     width: 100%;

@@ -20,23 +20,49 @@
             <header class="header">
                 <div class="header-left">
                     <h1 class="title">Project Analytics</h1>
-                    <p class="subtitle">Track progress across each act</p>
+                    <p class="subtitle">Track progress across your projects</p>
                 </div>
             </header>
 
+            <p class="analytics-error" id="analyticsError" role="alert" hidden></p>
+
             <main class="content-area">
+
+                <section class="metric-grid" aria-label="Project and task overview">
+                    <article class="metric-card">
+                        <span>Active Projects</span>
+                        <strong id="projectCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Total Tasks</span>
+                        <strong id="taskCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Completed Tasks</span>
+                        <strong id="completedCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>In Progress</span>
+                        <strong id="inProgressCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Overdue Tasks</span>
+                        <strong id="overdueCount">0</strong>
+                    </article>
+                </section>
 
                 <section class="analytics-card">
 
                     <div class="card-header">
                         <div>
-                            <span class="card-label">OVERVIEW</span>
+                            <span class="card-label">PROJECT HEALTH</span>
                             <h2>Project Progress</h2>
+                            <p class="analytics-card-description">Completion, ownership, and outstanding work for each active project.</p>
                         </div>
                     </div>
 
-                    <div class="progress-list" id="progressList">
-                        <!-- Progress rows are rendered here by analytics.js -->
+                    <div class="progress-list" id="progressList" aria-live="polite">
+                        <p class="analytics-empty">Loading project analytics...</p>
                     </div>
 
                 </section>

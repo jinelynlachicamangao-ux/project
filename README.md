@@ -33,28 +33,23 @@ A modern, intuitive project management application designed to help teams organi
 ## 🚀 Getting Started
 
 ### Prerequisites
+- XAMPP with Apache and MySQL
 - A modern web browser (Chrome, Firefox, Safari, Edge)
-- No installation required - works entirely in the browser
+- PHP with PDO MySQL and a MySQL server to use signup and login
 
 ### Installation
 
-1. Clone or download the repository:
-```bash
-git clone https://github.com/yourusername/3D-project-management.git
-cd 3D-project-management
-```
+1. This workspace is linked into `C:\xampp\htdocs\project`, so you can keep editing it here.
+2. Open the XAMPP Control Panel and start **Apache** and **MySQL**.
+3. Open `http://localhost/phpmyadmin`, select **Import**, and import `backend/schema.sql`.
+4. If your MySQL credentials differ from XAMPP's defaults, update `backend/database.php`.
+5. Visit `http://localhost/project/`, or in VS Code run **Terminal → Run Task → Run on XAMPP**. The root `index.php` opens the homepage.
 
-2. Open the application:
-   - Open `index.html` in your web browser
-   - Or use a local web server:
-     ```bash
-     python -m http.server 8000
-     # Then navigate to http://localhost:8000
-     ```
+Run the app through this XAMPP URL so PHP authentication and sessions work. Do not open the HTML files directly or use a static GitHub-hosted page; signup, login, project/task data, and logout require the local PHP/MySQL backend. Signup stores a password hash and requires a unique email address. Personal Tasks are private and stored separately through `backend/personal_tasks.php`; cooperative project tasks remain attached to projects through `backend/tasks.php`. The project creator is the admin and can invite existing active accounts; invitees accept or decline from Notifications or their Projects page before gaining access. Admins can resend pending invitations from the project task board, refreshing the member's in-app notification. Admins can assign dated tasks to project members, who can view their assigned tasks and deadlines in the task list and calendar. Project changes and project-task changes are recorded in `activity_logs`.
 
-3. Login:
-   - Use any username and password to access the dashboard
-   - Check "Remember me" to save your login
+For databases created before notification-based project invitations, run `backend/notification_invites_migration.sql` once to add notification type and project-reference columns.
+
+Personal Tasks are private to the signed-in user and do not belong to a project. Tasks created in a cooperative project stay attached to that project and remain separate from the personal task board.
 
 ---
 
@@ -62,13 +57,12 @@ cd 3D-project-management
 
 ```
 3D-project-management/
-├── index.html          # Main application frame
-├── LoginPage.html      # User authentication page
-├── Dashboard.html      # Main dashboard view
-├── Kaban.html          # Kanban board view
-├── styles.css          # Global styling
+├── index.php           # XAMPP entry point
+├── Pages/              # Application pages, including the homepage
+├── backend/            # PHP authentication and MySQL schema
+├── css/                # Stylesheets
+├── jscode/             # Page scripts
 └── README.md           # This file
-    Theres More!!(not permanent)
 ```
 
 ### File Descriptions
@@ -159,9 +153,9 @@ Edit the `<nav>` section in `index.html` to add or remove menu items:
 ## ✅ To Work On
 
 ### Reliability
-- [ ] Fix null-reference errors in `jscode/dashboard.js`.
-- [ ] Add the missing dashboard search input ID or update the JavaScript selector.
-- [ ] Add safe checks around optional buttons, inputs, and sidebar elements.
+- [x] Fix null-reference errors in `jscode/dashboard.js`.
+- [x] Connect dashboard search to the rendered project, task, deadline, and activity items.
+- [x] Add safe checks around optional dashboard controls and sidebar elements.
 - [ ] Add error handling for invalid or corrupted `localStorage` data.
 
 ### Navigation and Layout
@@ -172,7 +166,9 @@ Edit the `<nav>` section in `index.html` to add or remove menu items:
 - [ ] Use a local web server when testing pages that load `sidebar.html` with `fetch()`.
 
 ### Authentication and Data
-- [ ] Replace the demo login and signup forms with real backend authentication.
+- [x] Replace the demo login and signup forms with real backend authentication.
+- [x] Connect dashboard data, task creation, and task completion to MySQL.
+- [x] Connect project management, Personal Tasks, and project Kanban tasks to MySQL.
 - [ ] Connect the password visibility buttons to the password inputs.
 - [ ] Avoid using `localStorage.clear()` when deleting account data.
 - [ ] Replace unsafe `innerHTML` usage for notification content with sanitized or text-only rendering.
@@ -195,9 +191,8 @@ Edit the `<nav>` section in `index.html` to add or remove menu items:
 ## 🚀 Future Enhancements
 
 - [ ] Implement drag-and-drop functionality for Kanban board
-- [ ] Add backend API integration
+- [ ] Connect calendar data to MySQL
 - [ ] Real user authentication
-- [ ] Database for persistent storage
 - [ ] Real-time notifications
 - [ ] Advanced task filtering and search
 - [ ] Team collaboration features

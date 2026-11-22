@@ -86,6 +86,48 @@ body.sidebar-collapsed .app {
     margin-bottom: 30px;
 }
 
+.analytics-error {
+    margin: -12px 0 20px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 84, 112, 0.3);
+    border-radius: 9px;
+    background: rgba(255, 84, 112, 0.08);
+    color: #ff7188;
+    font-size: 12px;
+}
+
+.content-area {
+    display: grid;
+    gap: 20px;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 14px;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    background: rgba(16, 16, 74, 0.72);
+}
+
+.metric-card span {
+    color: #8995b5;
+    font-size: 10px;
+}
+
+.metric-card strong {
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+}
+
 .title {
     font-family: 'Poppins', sans-serif;
 
@@ -111,8 +153,6 @@ body.sidebar-collapsed .app {
 ========================================================= */
 
 .analytics-card {
-    max-width: 720px;
-
     padding: 24px;
 
     border: 1px solid rgba(255, 255, 255, 0.07);
@@ -154,6 +194,13 @@ body.sidebar-collapsed .app {
     font-size: 17px;
 }
 
+.analytics-card-description {
+    margin-top: 6px;
+    color: #8995b5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
 
 /* =========================================================
    PROGRESS LIST
@@ -170,7 +217,13 @@ body.sidebar-collapsed .app {
     display: flex;
     flex-direction: column;
 
-    gap: 9px;
+    gap: 10px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.progress-row:last-child {
+    border-bottom: 0;
 }
 
 .progress-row-header {
@@ -193,6 +246,28 @@ body.sidebar-collapsed .app {
 
     font-size: 12px;
     font-weight: 600;
+}
+
+.progress-detail,
+.analytics-empty {
+    color: #8995b5;
+    font-size: 10px;
+}
+
+.progress-description {
+    color: #c1c9da;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.progress-owner {
+    color: #00c2d1;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.analytics-empty {
+    padding: 10px 0;
 }
 
 
@@ -242,6 +317,10 @@ body.sidebar-collapsed .app {
 
         padding: 25px 20px 40px;
     }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
@@ -252,6 +331,10 @@ body.sidebar-collapsed .app {
 
     .analytics-card {
         padding: 18px;
+    }
+
+    .metric-card {
+        padding: 15px;
     }
 }
 

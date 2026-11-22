@@ -31,9 +31,6 @@
 
 
     <!-- Shared Sidebar CSS -->
-   <link
-        rel="stylesheet"
-        href="../Pages/sidebar.html">
     <link
         rel="stylesheet"
         href="../css/sidebar.css"
@@ -106,12 +103,14 @@
 
 
                         <p>
-                            Track due dates and deadlines from your Kanban board.
+                            See personal and project task deadlines in one place.
                         </p>
 
                     </div>
 
                 </div>
+
+                <p class="calendar-error" id="calendarError" role="alert" hidden></p>
 
 
 
@@ -143,7 +142,7 @@
                         <!-- MONTH / YEAR -->
 
                         <h2 id="monthYear">
-                            September 2026
+                            Calendar
                         </h2>
 
 
@@ -209,13 +208,9 @@
 
                         <div>
 
-                            <h2>
-                                Upcoming Due Dates
-                            </h2>
+                            <h2>Task Due Dates</h2>
 
-                            <p>
-                                Tasks and deadlines from your Kanban board
-                            </p>
+                            <p>Personal and project tasks with a due date</p>
 
                         </div>
 
@@ -242,6 +237,10 @@
                                     </th>
 
                                     <th>
+                                        Project / Type
+                                    </th>
+
+                                    <th>
                                         Description
                                     </th>
 
@@ -255,231 +254,7 @@
 
 
 
-                            <tbody id="deadlineTable">
-
-
-                                <!-- =================================================
-                                     LOGIN PAGE
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            May 25
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        Login Page
-                                    </td>
-
-
-                                    <td>
-                                        Design login screen
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-todo">
-                                            To Do
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-
-                                <!-- =================================================
-                                     DATABASE SETUP
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            May 26
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        Database Setup
-                                    </td>
-
-
-                                    <td>
-                                        Create database schema
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-todo">
-                                            To Do
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-
-                                <!-- =================================================
-                                     RESEARCH
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            May 30
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        Research
-                                    </td>
-
-
-                                    <td>
-                                        Gather requirements
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-todo">
-                                            To Do
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-
-                                <!-- =================================================
-                                     API DEVELOPMENT
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            June 10
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        API Development
-                                    </td>
-
-
-                                    <td>
-                                        Build REST endpoints
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-progress">
-                                            In Progress
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-
-                                <!-- =================================================
-                                     FRONTEND TESTING
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            June 15
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        Frontend Testing
-                                    </td>
-
-
-                                    <td>
-                                        Test UI components
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-todo">
-                                            To Do
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-
-                                <!-- =================================================
-                                     DEPLOYMENT
-                                ================================================== -->
-
-                                <tr>
-
-                                    <td>
-
-                                        <span class="date-badge">
-                                            June 20
-                                        </span>
-
-                                    </td>
-
-
-                                    <td class="task-name">
-                                        Deployment
-                                    </td>
-
-
-                                    <td>
-                                        Deploy to production
-                                    </td>
-
-
-                                    <td>
-
-                                        <span class="status status-todo">
-                                            To Do
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-
-                            </tbody>
+                            <tbody id="deadlineTable"></tbody>
 
                         </table>
 

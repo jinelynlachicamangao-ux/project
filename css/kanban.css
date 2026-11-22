@@ -160,6 +160,26 @@ body.sidebar-collapsed .app {
     font-size: 12px;
 }
 
+.kanban-error {
+    margin: -12px 0 20px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 84, 112, 0.3);
+    border-radius: 9px;
+    background: rgba(255, 84, 112, 0.08);
+    color: #ff7188;
+    font-size: 12px;
+}
+
+.kanban-notice {
+    margin: -12px 0 20px;
+    padding: 11px 14px;
+    border: 1px solid rgba(0, 230, 167, 0.24);
+    border-radius: 9px;
+    background: rgba(0, 230, 167, 0.08);
+    color: #72e7c2;
+    font-size: 12px;
+}
+
 
 /* =========================================================
    HEADER ACTIONS
@@ -204,6 +224,10 @@ body.sidebar-collapsed .app {
         color 0.2s ease,
         border-color 0.2s ease,
         background 0.2s ease;
+}
+
+.invite-btn[hidden] {
+    display: none;
 }
 
 .invite-btn:hover {
@@ -302,6 +326,30 @@ body.sidebar-collapsed .app {
 .member-chip:hover {
     border-color: rgba(0, 102, 255, 0.3);
     background: rgba(0, 102, 255, 0.06);
+}
+
+.pending-invitation {
+    border-color: rgba(0, 194, 209, 0.2);
+}
+
+.resend-invite-button {
+    flex-shrink: 0;
+    padding: 5px 8px;
+    border: 1px solid rgba(0, 194, 209, 0.28);
+    border-radius: 12px;
+    background: rgba(0, 194, 209, 0.08);
+    color: #71dce3;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.resend-invite-button:hover:not(:disabled) {
+    background: rgba(0, 194, 209, 0.16);
+}
+
+.resend-invite-button:disabled {
+    cursor: wait;
+    opacity: 0.6;
 }
 
 .member-avatar {
@@ -523,6 +571,14 @@ body.sidebar-collapsed .app {
     gap: 10px;
 
     min-height: 430px;
+
+    border-radius: 10px;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cards.is-drop-target {
+    background: rgba(0, 102, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(0, 102, 255, 0.35);
 }
 
 .task-card {
@@ -540,6 +596,16 @@ body.sidebar-collapsed .app {
         border-color 0.2s ease,
         background 0.2s ease,
         box-shadow 0.2s ease;
+
+    cursor: grab;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.is-dragging {
+    opacity: 0.45;
 }
 
 .task-card:hover {
@@ -572,6 +638,18 @@ body.sidebar-collapsed .app {
     line-height: 1.5;
 
     word-break: break-word;
+}
+
+.task-card-due-date,
+.task-card-assignee {
+    color: #8995B5;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.task-card-due-date {
+    color: #00C2D1;
+    font-weight: 600;
 }
 
 .task-card-footer {
@@ -762,6 +840,13 @@ body.sidebar-collapsed .app {
 
 .form-group {
     margin-bottom: 17px;
+}
+
+.invite-note {
+    margin: -4px 0 16px;
+    color: #8995B5;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .form-group label {

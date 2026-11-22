@@ -28,22 +28,24 @@
         <!-- Signup Form -->
         <form id="signupForm">
 
-            <input type="text" id="firstname" name="firstname" placeholder="First Name" required>
+            <input type="text" id="firstname" name="first_name" placeholder="First Name" autocomplete="given-name" maxlength="100" required>
 
-            <input type="text" id="lastname" name="lastname" placeholder="Last Name" required>
+            <input type="text" id="lastname" name="last_name" placeholder="Last Name" autocomplete="family-name" maxlength="100" required>
 
-            <input type="text" id="email" name="email" placeholder="Email" required>
+            <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
 
-            <input type="text" id="birthday" name="birthday" placeholder="Enter your birthday (mm/dd/yyyy)">
+            <input type="date" id="birthday" name="birthday" aria-label="Birthday (optional)" autocomplete="bday">
 
             <div class="input-with-icon">
-                <input type="password" id="password" name="password" class="password-field" placeholder="Enter your password" required>
+                    <input type="password" id="password" name="password" class="password-field" placeholder="Enter your password" autocomplete="new-password" minlength="8" maxlength="72" required>
                 <span class="icon-eye" onclick="togglePassword()">
                     <i class="fa-regular fa-eye" id="eyeOpen"></i>
                     <i class="fa-regular fa-eye-slash" id="eyeClosed" style="display:none;"></i>
                 </span>
             </div>
-            <p class="hint-text">Must be at least 8 characters</p>
+            <p class="hint-text">Must be 8-72 characters</p>
+
+            <p id="signupStatus" class="form-message" role="alert" hidden></p>
 
             <p>
                 By clicking Sign Up, you agree to our <a href="#">Privacy Policy</a>
@@ -103,26 +105,59 @@
             }
         }
 
-        // Handle the signup submit
-        document.getElementById('signupForm').addEventListener('submit', function (e) {
+        // Create the account through the backend before continuing.
+        document.getElementById('signupForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
+            const form = this;
+            const submitButton = form.querySelector('input[type="submit"]');
+            const status = document.getElementById('signupStatus');
+            const firstName = document.getElementById('firstname').value.trim();
+            const lastName = document.getElementById('lastname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const birthday = document.getElementById('birthday').value;
             const password = document.getElementById('password').value;
 
-            if (password.length < 8) {
-                alert('Password must be at least 8 characters.');
-                return;
-            }
-
-            // TODO: replace this with a real API call to create the account.
+            status.hidden = true;
+            submitButton.disabled = true;
+            submitButton.value = 'Creating account...';
 
             try {
-                parent.postMessage({
+                const response = await fetch('../backend/signup.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        first_name: firstName,
+                        last_name: lastName,
+                        email,
+                        date_of_birth: birthday,
+                        password
+                    })
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    status.textContent = result.message || 'Unable to create your account. Please try again.';
+                    status.hidden = false;
+                    return;
+                }
+
+                if (window.parent === window) {
+                    window.location.href = 'Dashboard.html';
+                    return;
+                }
+
+                window.parent.postMessage({
                     type: 'signup-complete',
                     destination: 'Dashboard.html'
-                }, '*');
-            } catch (err) {
-                window.location.href = 'Dashboard.html';
+                }, window.location.origin);
+            } catch (error) {
+                status.textContent = 'Could not connect to the signup server. Make sure Apache and MySQL are running.';
+                status.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.value = 'Sign Up';
             }
         });
     </script>

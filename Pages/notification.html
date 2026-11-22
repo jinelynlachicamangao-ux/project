@@ -20,17 +20,27 @@
             <header class="header">
                 <div class="header-left">
                     <h1 class="title">Notifications</h1>
-                    <p class="subtitle">Stay up to date with your projects</p>
+                    <p class="subtitle">
+                        Signed in as <strong id="notificationAccount">Checking account…</strong>
+                    </p>
                 </div>
 
-                <button class="secondary-action-btn" id="markAllBtn" type="button">
-                    <i class="fa-solid fa-check-double"></i>
-                    Mark all as read
-                </button>
+                <div class="notification-header-actions">
+                    <button class="secondary-action-btn" id="refreshNotificationsBtn" type="button">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                    <button class="secondary-action-btn" id="markAllBtn" type="button">
+                        <i class="fa-solid fa-check-double"></i>
+                        Mark all as read
+                    </button>
+                </div>
             </header>
 
+            <p class="notification-error" id="notificationError" role="alert">Loading notifications…</p>
+
             <main class="notification-list" id="notificationList">
-                <!-- Notifications rendered here by notifications.js -->
+                <div class="empty-state">Checking for invitations…</div>
             </main>
 
         </div>
@@ -38,7 +48,7 @@
     </div>
 
     <script src="../jscode/sidebar.js"></script>
-    <script src="../jscode/notification.js"></script>
+    <script src="../jscode/notification.js?v=20261117-0936"></script>
 
 </body>
 </html>

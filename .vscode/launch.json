@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run on XAMPP",
+            "type": "pwa-chrome",
+            "request": "launch",
+            "url": "http://localhost/project/",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

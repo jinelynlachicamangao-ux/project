@@ -10,7 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>My Tasks - 3D Project Management</title>
+    <title>Personal Tasks - 3D Project Management</title>
 
    <link rel="stylesheet" href="../css/theme.css">
     <script src="../jscode/theme.js"></script>
@@ -50,13 +50,9 @@
 
                 <div class="header-left">
 
-                    <h1 class="title">
-                        Personal Task
-                    </h1>
+                    <h1 class="title">Personal Tasks</h1>
 
-                    <p class="subtitle">
-                        Manage and organize your tasks
-                    </p>
+                    <p class="subtitle">Private to you and independent of projects.</p>
 
                 </div>
 
@@ -75,6 +71,7 @@
 
             </header>
 
+            <p class="task-board-error" id="taskBoardError" role="alert" hidden></p>
 
             <!-- =================================================
                  TASK BOARD
@@ -275,7 +272,7 @@
                     <input
                         id="taskTitleInput"
                         type="text"
-                        maxlength="60"
+                        maxlength="200"
                         placeholder="Task title"
                         required
                     >
@@ -300,6 +297,15 @@
 
                 </div>
 
+                <div class="form-group">
+
+                    <label for="taskDueDateInput">
+                        Due date
+                    </label>
+
+                    <input id="taskDueDateInput" type="date">
+
+                </div>
 
 
                 <!-- STATUS -->

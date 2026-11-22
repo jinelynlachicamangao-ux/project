@@ -74,26 +74,27 @@
 
                         <input
                             id="globalSearch"
-                            type="text"
+                            type="search"
+                            aria-label="Search projects, tasks, deadlines, and activity"
                             placeholder="Search projects, tasks...">
 
                     </div>
 
 
-                    <button class="top-icon" type="button">
+                    <a class="top-icon" id="notificationButton" href="notification.html" aria-label="Notifications">
 
                         <i class="fa-regular fa-bell"></i>
 
-                        <span class="notification-dot"></span>
+                        <span class="notification-dot" id="notificationDot" hidden></span>
 
-                    </button>
+                    </a>
 
 
-                    <button class="top-icon" type="button">
+                    <a class="top-icon" href="settings.html" aria-label="Settings">
 
                         <i class="fa-solid fa-gear"></i>
 
-                    </button>
+                    </a>
 
 
                     <!-- PROFILE -->
@@ -103,10 +104,15 @@
                         <button
                             class="profile-button"
                             type="button"
-                            id="profileButton">
+                            id="profileButton"
+                            aria-label="Open profile menu"
+                            aria-expanded="false">
 
-                            <div class="profile-avatar">
-                                S
+                            <div class="profile-avatar" aria-hidden="true"></div>
+
+                            <div class="profile-info">
+                                <strong id="profileName">Loading...</strong>
+                                <span id="profileEmail"></span>
                             </div>
 
                         </button>
@@ -116,19 +122,19 @@
                             class="profile-dropdown"
                             id="profileDropdown">
 
-                            <a href="#">
+                            <a href="settings.html">
                                 <i class="fa-solid fa-user"></i>
                                 Profile
                             </a>
 
-                            <a href="#">
+                            <a href="settings.html">
                                 <i class="fa-solid fa-gear"></i>
                                 Settings
                             </a>
 
                             <div class="dropdown-line"></div>
 
-                            <a href="#" class="logout-link">
+                            <a href="logout.html" class="logout-link">
                                 <i class="fa-solid fa-right-from-bracket"></i>
                                 Logout
                             </a>
@@ -148,6 +154,7 @@
 
             <section class="content-area">
 
+                <p class="dashboard-error" id="dashboardError" role="alert" hidden></p>
 
                 <!-- ================= WELCOME ================= -->
 
@@ -169,7 +176,7 @@
                         <h1>Dashboard</h1>
 
                         <p>
-                            Welcome back, Shanel! Here's what's happening
+                            Welcome back! Here's what's happening
                             with your projects.
                         </p>
 
@@ -180,7 +187,7 @@
 
                         <i class="fa-regular fa-calendar"></i>
 
-                        <span>August 28, 2026</span>
+                        <span id="currentDate"></span>
 
                     </div>
 
@@ -208,12 +215,9 @@
 
                             <span>To Do</span>
 
-                            <strong>12</strong>
+                            <strong data-stat="todo">—</strong>
 
-                            <small>
-                                <i class="fa-solid fa-arrow-up"></i>
-                                8% from last week
-                            </small>
+                            <small>Co-op project tasks assigned to you</small>
 
                         </div>
 
@@ -234,12 +238,9 @@
 
                             <span>In Progress</span>
 
-                            <strong>8</strong>
+                            <strong data-stat="in_progress">—</strong>
 
-                            <small>
-                                <i class="fa-solid fa-arrow-up"></i>
-                                5% from last week
-                            </small>
+                            <small>Co-op project tasks assigned to you</small>
 
                         </div>
 
@@ -260,12 +261,9 @@
 
                             <span>Completed</span>
 
-                            <strong>18</strong>
+                            <strong data-stat="completed">—</strong>
 
-                            <small>
-                                <i class="fa-solid fa-arrow-up"></i>
-                                12% from last week
-                            </small>
+                            <small>Co-op project tasks assigned to you</small>
 
                         </div>
 
@@ -286,10 +284,10 @@
 
                             <span>Overdue</span>
 
-                            <strong>3</strong>
+                            <strong data-stat="overdue">—</strong>
 
                             <small class="danger-text">
-                                Needs attention
+                                Co-op project tasks past due
                             </small>
 
                         </div>
@@ -319,140 +317,33 @@
                                 </span>
 
                                 <h2>
-                                    Upcoming Deadlines
+                                    Project Deadlines
                                 </h2>
 
                             </div>
 
-                            <button
-                                class="more-button"
-                                type="button">
-
-                                <i class="fa-solid fa-ellipsis"></i>
-
-                            </button>
-
                         </div>
 
 
-                        <div class="deadline-list">
-
-
-                            <!-- DEADLINE 1 -->
-
-                            <div class="deadline-item">
-
-                                <div class="deadline-icon">
-
-                                    <i class="fa-solid fa-code"></i>
-
-                                </div>
-
-                                <div class="deadline-info">
-
-                                    <strong>
-                                        Login Page
-                                    </strong>
-
-                                    <span>
-                                        Web Development
-                                    </span>
-
-                                </div>
-
-                                <div class="deadline-date">
-
-                                    <strong>May 23</strong>
-
-                                    <span>2026</span>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- DEADLINE 2 -->
-
-                            <div class="deadline-item">
-
-                                <div class="deadline-icon">
-
-                                    <i class="fa-solid fa-database"></i>
-
-                                </div>
-
-                                <div class="deadline-info">
-
-                                    <strong>
-                                        Database Design
-                                    </strong>
-
-                                    <span>
-                                        System Development
-                                    </span>
-
-                                </div>
-
-                                <div class="deadline-date">
-
-                                    <strong>May 24</strong>
-
-                                    <span>2026</span>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- DEADLINE 3 -->
-
-                            <div class="deadline-item">
-
-                                <div class="deadline-icon">
-
-                                    <i class="fa-solid fa-users"></i>
-
-                                </div>
-
-                                <div class="deadline-info">
-
-                                    <strong>
-                                        User Testing
-                                    </strong>
-
-                                    <span>
-                                        Research
-                                    </span>
-
-                                </div>
-
-                                <div class="deadline-date">
-
-                                    <strong>Jun 02</strong>
-
-                                    <span>2026</span>
-
-                                </div>
-
-                            </div>
-
+                        <div class="deadline-list" id="deadlineList" aria-live="polite">
+                            <p class="dashboard-empty">Loading deadlines...</p>
                         </div>
 
 
-                        <button
+                        <a
                             class="view-button"
-                            type="button">
+                            href="calendar.html">
 
                             View all deadlines
 
                             <i class="fa-solid fa-arrow-right"></i>
 
-                        </button>
+                        </a>
 
                     </div>
 
 
-                    <!-- ================= MY TASKS ================= -->
+                    <!-- ================= PROJECT TASKS ================= -->
 
                     <div class="dashboard-card">
 
@@ -465,138 +356,49 @@
                                 </span>
 
                                 <h2>
-                                    My Tasks
+                                    Co-op Project Tasks
                                 </h2>
 
                             </div>
 
                             <button
                                 class="add-button"
-                                type="button">
+                                type="button"
+                                id="addTaskButton">
 
                                 <i class="fa-solid fa-plus"></i>
 
-                                Add Task
+                                Add Project Task
 
                             </button>
 
                         </div>
 
 
-                        <div class="task-list">
+                        <div class="task-list" id="taskList" aria-live="polite">
+                            <p class="dashboard-empty">Loading project tasks...</p>
+                        </div>
 
+                    </div>
 
-                            <div class="task-item">
+                    <div class="dashboard-card">
 
-                                <label class="task-check">
+                        <div class="card-header">
 
-                                    <input
-                                        type="checkbox">
+                            <div>
 
-                                </label>
+                                <span class="card-label">PERSONAL</span>
 
-                                <div class="task-info">
-
-                                    <strong>
-                                        Homepage Design
-                                    </strong>
-
-                                    <span>
-                                        Due today
-                                    </span>
-
-                                </div>
-
-                                <span class="status progress">
-                                    In Progress
-                                </span>
+                                <h2>Personal Tasks</h2>
 
                             </div>
 
+                            <a class="view-button small" href="mytask.html">Manage</a>
 
-                            <div class="task-item">
+                        </div>
 
-                                <label class="task-check">
-
-                                    <input
-                                        type="checkbox">
-
-                                </label>
-
-                                <div class="task-info">
-
-                                    <strong>
-                                        Logo Design
-                                    </strong>
-
-                                    <span>
-                                        Due tomorrow
-                                    </span>
-
-                                </div>
-
-                                <span class="status todo">
-                                    To Do
-                                </span>
-
-                            </div>
-
-
-                            <div class="task-item">
-
-                                <label class="task-check">
-
-                                    <input
-                                        type="checkbox">
-
-                                </label>
-
-                                <div class="task-info">
-
-                                    <strong>
-                                        Setup Database
-                                    </strong>
-
-                                    <span>
-                                        Due in 3 days
-                                    </span>
-
-                                </div>
-
-                                <span class="status progress">
-                                    In Progress
-                                </span>
-
-                            </div>
-
-
-                            <div class="task-item">
-
-                                <label class="task-check">
-
-                                    <input
-                                        type="checkbox">
-
-                                </label>
-
-                                <div class="task-info">
-
-                                    <strong>
-                                        User Interface
-                                    </strong>
-
-                                    <span>
-                                        Due in 5 days
-                                    </span>
-
-                                </div>
-
-                                <span class="status todo">
-                                    To Do
-                                </span>
-
-                            </div>
-
+                        <div class="task-list" id="personalTaskList" aria-live="polite">
+                            <p class="dashboard-empty">Loading personal tasks...</p>
                         </div>
 
                     </div>
@@ -620,106 +422,10 @@
 
                             </div>
 
-                            <button
-                                class="more-button"
-                                type="button">
-
-                                <i class="fa-solid fa-ellipsis"></i>
-
-                            </button>
-
                         </div>
 
-
-                        <!-- WEBSITE REDESIGN -->
-
-                        <div class="progress-header">
-
-                            <div>
-
-                                <strong>
-                                    Website Redesign
-                                </strong>
-
-                                <span>
-                                    18 of 25 tasks completed
-                                </span>
-
-                            </div>
-
-                            <strong>72%</strong>
-
-                        </div>
-
-
-                        <div class="progress-bar">
-
-                            <div
-                                class="progress-fill"
-                                style="width:72%;">
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="project-members">
-
-                            <div class="avatars">
-
-                                <div class="avatar">M</div>
-
-                                <div class="avatar">J</div>
-
-                                <div class="avatar">A</div>
-
-                                <div class="avatar more">
-                                    +4
-                                </div>
-
-                            </div>
-
-                            <span>
-                                7 members
-                            </span>
-
-                        </div>
-
-
-                        <div class="project-divider"></div>
-
-
-                        <!-- MOBILE APP -->
-
-                        <div class="mini-project">
-
-                            <div class="mini-project-icon">
-
-                                <i class="fa-solid fa-mobile-screen"></i>
-
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Mobile App
-                                </strong>
-
-                                <span>
-                                    12 of 20 tasks
-                                </span>
-
-                            </div>
-
-                            <strong>60%</strong>
-
-                        </div>
-
-
-                        <div class="mini-progress">
-
-                            <div style="width:60%;"></div>
-
+                        <div class="project-progress-list" id="projectProgressList" aria-live="polite">
+                            <p class="dashboard-empty">Loading projects...</p>
                         </div>
 
                     </div>
@@ -750,73 +456,8 @@
                     </div>
 
 
-                    <div class="activity-list">
-
-                        <div class="activity-item">
-
-                            <div class="activity-avatar blue-bg">
-                                M
-                            </div>
-
-                            <div class="activity-text">
-
-                                <strong>Maria</strong>
-                                completed
-                                <b>Login Page</b>
-
-                                <small>
-                                    2 hours ago
-                                </small>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="activity-item">
-
-                            <div class="activity-avatar cyan-bg">
-                                J
-                            </div>
-
-                            <div class="activity-text">
-
-                                <strong>John</strong>
-                                updated
-                                <b>Database Design</b>
-
-                                <small>
-                                    5 hours ago
-                                </small>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="activity-item">
-
-                            <div class="activity-avatar purple-bg">
-                                A
-                            </div>
-
-                            <div class="activity-text">
-
-                                <strong>Anna</strong>
-                                added a new task
-
-                                <span>
-                                    User Interface
-                                </span>
-
-                                <small>
-                                    Yesterday
-                                </small>
-
-                            </div>
-
-                        </div>
-
+                    <div class="activity-list" id="activityList" aria-live="polite">
+                        <p class="dashboard-empty">Loading activity...</p>
                     </div>
 
                 </div>
@@ -827,8 +468,35 @@
 
     </div>
 
-
-    
+    <div class="task-modal" id="taskModal" aria-hidden="true" hidden>
+        <div class="task-modal-backdrop" data-close-task-modal></div>
+        <section class="task-modal-content" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+            <div class="card-header">
+                <div>
+                    <span class="card-label">TASK</span>
+                    <h2 id="taskModalTitle">Add a task</h2>
+                </div>
+                <button class="more-button" type="button" id="closeTaskModal" aria-label="Close dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="taskForm">
+                <label for="newTaskTitle">Title</label>
+                <input id="newTaskTitle" name="title" type="text" maxlength="200" required>
+                <label for="newTaskDescription">Description</label>
+                <textarea id="newTaskDescription" name="description" rows="3" maxlength="65535"></textarea>
+                <label for="newTaskProject">Co-op project</label>
+                <select id="newTaskProject" name="project_id" required></select>
+                <label for="newTaskDueDate">Due date</label>
+                <input id="newTaskDueDate" name="due_date" type="date" required>
+                <p class="task-form-error" id="taskFormError" role="alert" hidden></p>
+                <div class="task-modal-actions">
+                    <button class="secondary-btn" type="button" id="cancelTask">Cancel</button>
+                    <button class="add-button" type="submit" id="saveTask">Save task</button>
+                </div>
+            </form>
+        </section>
+    </div>
 
     <!-- Shared Sidebar -->
     <script src="../jscode/sidebar.js"></script>

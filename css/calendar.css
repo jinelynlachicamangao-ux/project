@@ -146,7 +146,7 @@ body.sidebar-collapsed .main-content {
     border-radius: 9px;
     background: rgba(255,255,255,.025);
     color: #aab4cc;
-    cursor: pointer;
+    cursor: default;
     transition: .2s ease;
 }
 
@@ -214,6 +214,32 @@ body.sidebar-collapsed .main-content {
     color: #00e6a7;
 }
 
+.calendar-event.done {
+    background: rgba(0,230,167,.09);
+    color: #00e6a7;
+}
+
+.calendar-more {
+    color: #8995b2;
+    font-size: 8px;
+}
+
+.calendar-error {
+    margin: -12px 0 20px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 84, 112, 0.3);
+    border-radius: 9px;
+    background: rgba(255, 84, 112, 0.08);
+    color: #ff7188;
+    font-size: 12px;
+}
+
+.calendar-empty {
+    padding: 24px !important;
+    color: #8995b2 !important;
+    text-align: center;
+}
+
 /* Upcoming deadlines */
 .deadline-section {
     margin-top: 24px;
@@ -243,7 +269,7 @@ body.sidebar-collapsed .main-content {
 
 .deadline-table {
     width: 100%;
-    min-width: 650px;
+    min-width: 760px;
     border-collapse: collapse;
 }
 
@@ -445,7 +471,11 @@ body.sidebar-collapsed .main-content {
     }
 
     .calendar-event {
-        display: none;
+        width: 6px;
+        height: 6px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0;
     }
 
     .deadline-table th,

@@ -314,7 +314,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (viewProfileBtn) {
 
         viewProfileBtn.addEventListener("click", function () {
-            window.location.href = "../Profile.html";
+            document.getElementById("personal-details").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
         });
 
     }

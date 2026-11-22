@@ -46,6 +46,9 @@
 
             </header>
 
+            <p class="kanban-error" id="kanbanError" role="alert" hidden></p>
+            <p class="kanban-notice" id="kanbanNotice" role="status" hidden></p>
+
             <div class="members-row" id="membersRow"></div>
 
             <main class="board" id="board">
@@ -108,12 +111,22 @@
 
                 <div class="form-group">
                     <label for="taskTitleInput">Title</label>
-                    <input id="taskTitleInput" type="text" maxlength="60" placeholder="Task title" required>
+                    <input id="taskTitleInput" type="text" maxlength="200" placeholder="Task title" required>
                 </div>
 
                 <div class="form-group">
                     <label for="taskDescInput">Description</label>
                     <textarea id="taskDescInput" maxlength="220" placeholder="Add details..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDueDateInput">Due date</label>
+                    <input id="taskDueDateInput" type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskAssigneeInput">Assign to</label>
+                    <select id="taskAssigneeInput" required></select>
                 </div>
 
                 <div class="form-group">
@@ -159,15 +172,7 @@
                     <label for="inviteEmailInput">Email address</label>
                     <input id="inviteEmailInput" type="email" placeholder="name@example.com" required>
                 </div>
-
-                <div class="form-group">
-                    <label for="inviteRoleInput">Role</label>
-                    <select id="inviteRoleInput">
-                        <option value="editor">Editor</option>
-                        <option value="viewer">Viewer</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                </div>
+                <p class="invite-note">Invite a registered account. They can accept or decline from Notifications or Projects. Resend pending invitations from the team list.</p>
 
                 <div class="modal-actions">
                     <button type="button" class="secondary-btn" id="cancelInviteBtn">Cancel</button>

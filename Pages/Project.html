@@ -23,12 +23,53 @@
                 </div>
             </header>
 
+            <p class="project-error" id="projectError" role="alert" hidden></p>
+
+            <section class="project-invitations" id="projectInvitations" aria-labelledby="projectInvitationsTitle" hidden>
+                <div class="project-invitations-heading">
+                    <div>
+                        <span class="project-modal-label">TEAM</span>
+                        <h2 id="projectInvitationsTitle">Project invitations</h2>
+                    </div>
+                </div>
+                <div class="project-invitation-list" id="projectInvitationList"></div>
+            </section>
+
             <main class="folder-grid" id="folderGrid">
                 <!-- Folder cards are rendered here by project.js -->
             </main>
 
         </div>
 
+    </div>
+
+    <div class="project-modal" id="projectModal" aria-hidden="true" hidden>
+        <div class="project-modal-box" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+            <div class="project-modal-header">
+                <div>
+                    <span class="project-modal-label">PROJECT DETAILS</span>
+                    <h2 id="projectModalTitle">Create a project</h2>
+                </div>
+                <button type="button" class="project-modal-close" id="closeProjectModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="projectForm">
+                <div class="project-form-group">
+                    <label for="projectNameInput">Project name</label>
+                    <input id="projectNameInput" type="text" maxlength="150" placeholder="e.g. Website redesign" required>
+                </div>
+                <div class="project-form-group">
+                    <label for="projectDescriptionInput">Details</label>
+                    <textarea id="projectDescriptionInput" maxlength="2000" rows="4" placeholder="What is this project about?"></textarea>
+                </div>
+                <p class="project-admin-note">The project creator is the admin by default.</p>
+                <div class="project-modal-actions">
+                    <button type="button" class="project-cancel-button" id="cancelProjectModal">Cancel</button>
+                    <button type="submit" class="project-save-button">Save project</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="../jscode/sidebar.js"></script>
