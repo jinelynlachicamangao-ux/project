@@ -336,6 +336,13 @@ try {
             respond(403, ['message' => 'Only the project admin can delete this task']);
         }
 
+        require_once __DIR__ . '/task_attachment_storage.php';
+        $attachmentsStmt = $pdo->prepare(
+            'SELECT stored_name FROM task_attachments WHERE task_id = ?'
+        );
+        $attachmentsStmt->execute([$taskId]);
+        $storedNames = $attachmentsStmt->fetchAll(PDO::FETCH_COLUMN);
+
         $activityStmt = $pdo->prepare(
             'INSERT INTO activity_logs
                 (user_id, project_id, task_id, action, description, created_at)
@@ -352,6 +359,7 @@ try {
         $deleteStmt->execute([$taskId]);
 
         $pdo->commit();
+        removeTaskAttachmentFiles($storedNames);
         respond(200, ['message' => 'Task deleted']);
     }
 

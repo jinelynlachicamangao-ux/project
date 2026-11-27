@@ -24,11 +24,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const inviteForm = document.getElementById("inviteForm");
     const inviteEmailInput = document.getElementById("inviteEmailInput");
     const membersRow = document.getElementById("membersRow");
+    const attachmentModal = document.getElementById("attachmentModal");
+    const attachmentTitle = document.getElementById("attachmentTitle");
+    const attachmentForm = document.getElementById("attachmentForm");
+    const attachmentFiles = document.getElementById("attachmentFiles");
+    const attachmentError = document.getElementById("attachmentError");
+    const attachmentList = document.getElementById("attachmentList");
+    const uploadAttachmentsButton = document.getElementById("uploadAttachmentsBtn");
 
     let tasks = [];
     let members = [];
     let pendingInvitations = [];
     let isProjectAdmin = false;
+    let activeAttachmentTask = null;
     inviteButton.hidden = true;
 
     function formatMemberName(firstName, lastName) {
@@ -61,10 +69,19 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
     inviteForm.addEventListener("submit", addMember);
+    document.getElementById("closeAttachmentsBtn").addEventListener("click", closeAttachments);
+    document.getElementById("cancelAttachmentsBtn").addEventListener("click", closeAttachments);
+    attachmentModal.addEventListener("click", function (event) {
+        if (event.target === attachmentModal) {
+            closeAttachments();
+        }
+    });
+    attachmentForm.addEventListener("submit", uploadAttachments);
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             closeTaskModal();
             closeInviteModal();
+            closeAttachments();
         }
     });
 
@@ -244,7 +261,19 @@ document.addEventListener("DOMContentLoaded", function () {
             ? "TO DO"
             : statusName === "doing" ? "IN PROGRESS" : "DONE";
 
+        const filesButton = document.createElement("button");
+        filesButton.type = "button";
+        filesButton.className = "task-attachments-button";
+        filesButton.setAttribute("aria-label", "Manage files for " + task.title);
+        const filesIcon = document.createElement("i");
+        filesIcon.className = "fa-solid fa-paperclip";
+        filesButton.append(filesIcon, document.createTextNode(" Files"));
+        filesButton.addEventListener("click", function () {
+            openAttachments(task);
+        });
+
         footer.appendChild(status);
+        footer.appendChild(filesButton);
         if (Number(task.can_delete)) {
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
@@ -262,6 +291,271 @@ document.addEventListener("DOMContentLoaded", function () {
 
         card.append(title, description, dueDate, assignee, footer);
         return card;
+    }
+
+    function openAttachments(task) {
+        activeAttachmentTask = task;
+        attachmentTitle.textContent = "Files — " + task.title;
+        attachmentError.hidden = true;
+        attachmentError.textContent = "";
+        attachmentForm.reset();
+        attachmentList.replaceChildren();
+        attachmentModal.classList.add("show");
+        attachmentModal.setAttribute("aria-hidden", "false");
+        loadAttachments();
+    }
+
+    function closeAttachments() {
+        attachmentModal.classList.remove("show");
+        attachmentModal.setAttribute("aria-hidden", "true");
+        attachmentForm.reset();
+        activeAttachmentTask = null;
+    }
+
+    async function loadAttachments() {
+        if (!activeAttachmentTask) {
+            return;
+        }
+
+        const taskId = activeAttachmentTask.task_id;
+        attachmentList.replaceChildren();
+        const loading = document.createElement("p");
+        loading.className = "attachment-empty";
+        loading.textContent = "Loading files...";
+        attachmentList.appendChild(loading);
+
+        try {
+            const response = await fetch(
+                "../backend/task_attachments.php?task_id=" +
+                encodeURIComponent(taskId),
+                {
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                }
+            );
+            const data = await readAttachmentResponse(response);
+            if (response.status === 401) {
+                window.location.href = "LoginPage.html";
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(data.message || "Could not load task files.");
+            }
+            if (!Array.isArray(data.attachments)) {
+                throw new Error("The server returned invalid attachment data.");
+            }
+            if (!activeAttachmentTask || activeAttachmentTask.task_id !== taskId) {
+                return;
+            }
+
+            renderAttachments(data.attachments);
+            attachmentError.hidden = true;
+        } catch (error) {
+            if (!activeAttachmentTask || activeAttachmentTask.task_id !== taskId) {
+                return;
+            }
+            showAttachmentError(error);
+            attachmentList.replaceChildren();
+        }
+    }
+
+    function renderAttachments(attachments) {
+        attachmentList.replaceChildren();
+        if (!attachments.length) {
+            const empty = document.createElement("p");
+            empty.className = "attachment-empty";
+            empty.textContent = "No files attached to this task yet.";
+            attachmentList.appendChild(empty);
+            return;
+        }
+
+        attachments.forEach(function (attachment) {
+            const item = document.createElement("article");
+            item.className = "attachment-item";
+
+            const details = document.createElement("div");
+            details.className = "attachment-details";
+            const name = document.createElement("strong");
+            name.className = "attachment-name";
+            name.textContent = attachment.original_name;
+            const meta = document.createElement("span");
+            meta.className = "attachment-meta";
+            meta.textContent = [
+                formatFileSize(attachment.file_size),
+                attachment.uploader_name || "Project member",
+                formatAttachmentDate(attachment.created_at)
+            ].filter(Boolean).join(" · ");
+            details.append(name, meta);
+
+            const actions = document.createElement("div");
+            actions.className = "attachment-actions";
+            if (isPreviewable(attachment.mime_type)) {
+                const previewLink = document.createElement("a");
+                previewLink.className = "attachment-action";
+                previewLink.href =
+                    "../backend/task_attachments.php?view=" +
+                    encodeURIComponent(attachment.attachment_id);
+                previewLink.target = "_blank";
+                previewLink.rel = "noopener noreferrer";
+                previewLink.textContent = "Preview";
+                actions.appendChild(previewLink);
+            }
+
+            const downloadLink = document.createElement("a");
+            downloadLink.className = "attachment-action";
+            downloadLink.href =
+                "../backend/task_attachments.php?download=" +
+                encodeURIComponent(attachment.attachment_id);
+            downloadLink.textContent = "Download";
+            actions.appendChild(downloadLink);
+
+            if (Number(attachment.can_delete)) {
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "attachment-action attachment-delete";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", function () {
+                    deleteAttachment(attachment, deleteButton);
+                });
+                actions.appendChild(deleteButton);
+            }
+
+            item.append(details, actions);
+            attachmentList.appendChild(item);
+        });
+    }
+
+    async function uploadAttachments(event) {
+        event.preventDefault();
+        if (!activeAttachmentTask) {
+            return;
+        }
+
+        const taskId = activeAttachmentTask.task_id;
+        const files = Array.from(attachmentFiles.files || []);
+        if (!files.length) {
+            showAttachmentError(new Error("Choose at least one file to upload."));
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("task_id", taskId);
+        files.forEach(function (file) {
+            formData.append("files[]", file);
+        });
+
+        uploadAttachmentsButton.disabled = true;
+        try {
+            const response = await fetch("../backend/task_attachments.php", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Accept": "application/json" },
+                body: formData
+            });
+            const data = await readAttachmentResponse(response);
+            if (response.status === 401) {
+                window.location.href = "LoginPage.html";
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(data.message || "Could not upload task files.");
+            }
+
+            if (activeAttachmentTask && activeAttachmentTask.task_id === taskId) {
+                attachmentForm.reset();
+                await loadAttachments();
+            }
+        } catch (error) {
+            if (activeAttachmentTask && activeAttachmentTask.task_id === taskId) {
+                showAttachmentError(error);
+            }
+        } finally {
+            uploadAttachmentsButton.disabled = false;
+        }
+    }
+
+    async function deleteAttachment(attachment, button) {
+        if (!window.confirm('Delete "' + attachment.original_name + '"?')) {
+            return;
+        }
+
+        const taskId = activeAttachmentTask && activeAttachmentTask.task_id;
+        button.disabled = true;
+        try {
+            const response = await fetch("../backend/task_attachments.php", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: "delete",
+                    attachment_id: attachment.attachment_id
+                })
+            });
+            const data = await readAttachmentResponse(response);
+            if (response.status === 401) {
+                window.location.href = "LoginPage.html";
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(data.message || "Could not delete this file.");
+            }
+            if (activeAttachmentTask && activeAttachmentTask.task_id === taskId) {
+                await loadAttachments();
+            }
+        } catch (error) {
+            if (activeAttachmentTask && activeAttachmentTask.task_id === taskId) {
+                showAttachmentError(error);
+            }
+            button.disabled = false;
+        }
+    }
+
+    async function readAttachmentResponse(response) {
+        const responseText = await response.text();
+        try {
+            return JSON.parse(responseText);
+        } catch (error) {
+            throw new Error("The server returned an invalid attachment response.");
+        }
+    }
+
+    function isPreviewable(mimeType) {
+        return [
+            "application/pdf",
+            "image/gif",
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ].includes(mimeType);
+    }
+
+    function formatFileSize(value) {
+        const bytes = Number(value);
+        if (!Number.isFinite(bytes) || bytes < 0) {
+            return "";
+        }
+        return bytes < 1024 * 1024
+            ? Math.max(1, Math.round(bytes / 1024)) + " KB"
+            : (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function formatAttachmentDate(value) {
+        const date = new Date(String(value).replace(" ", "T"));
+        return Number.isNaN(date.getTime())
+            ? ""
+            : new Intl.DateTimeFormat(undefined, {
+                dateStyle: "medium"
+            }).format(date);
+    }
+
+    function showAttachmentError(error) {
+        console.error("Could not process task attachments:", error);
+        attachmentError.textContent =
+            error.message || "Could not process task attachments.";
+        attachmentError.hidden = false;
     }
 
     async function updateTaskStatus(task, status) {

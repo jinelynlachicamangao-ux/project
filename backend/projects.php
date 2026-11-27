@@ -370,6 +370,16 @@ try {
     }
 
     if ($action === 'delete') {
+        require_once __DIR__ . '/task_attachment_storage.php';
+        $attachmentsStmt = $pdo->prepare(
+            'SELECT a.stored_name
+             FROM task_attachments a
+             JOIN tasks t ON t.task_id = a.task_id
+             WHERE t.project_id = ?'
+        );
+        $attachmentsStmt->execute([$projectId]);
+        $storedNames = $attachmentsStmt->fetchAll(PDO::FETCH_COLUMN);
+
         $deleteNotificationsStmt = $pdo->prepare(
             'DELETE FROM notifications
              WHERE type = \'project_invite\' AND entity_id = ?'
@@ -381,6 +391,7 @@ try {
         );
         $deleteStmt->execute([$projectId, $userId]);
         $pdo->commit();
+        removeTaskAttachmentFiles($storedNames);
         respond(200, ['message' => 'Project and its tasks deleted']);
     }
 

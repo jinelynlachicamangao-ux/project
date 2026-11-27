@@ -539,6 +539,7 @@ body.sidebar-collapsed .app {
 }
 
 .save-status.show { opacity: 1; }
+.save-status.error { color: var(--accent-red); }
 
 .primary-btn {
     display: inline-flex;

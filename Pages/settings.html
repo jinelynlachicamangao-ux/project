@@ -10,7 +10,7 @@
     <script src="../jscode/theme.js"></script>
 
     <link rel="stylesheet" href="../css/settings.css">
-    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/sidebar.css?v=20261125-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
@@ -139,11 +139,11 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="nameInput">Full name *</label>
-                                    <input id="nameInput" type="text" placeholder="Your name">
+                                    <input id="nameInput" type="text" placeholder="Your name" maxlength="201" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="displayNameInput">What should we call you? *</label>
-                                    <input id="displayNameInput" type="text" placeholder="Preferred name">
+                                    <input id="displayNameInput" type="text" placeholder="Preferred name" maxlength="100" required>
                                 </div>
                             </div>
 
@@ -229,6 +229,7 @@
 
                             <span class="card-label">PREFERENCES</span>
                             <h2>Notifications</h2>
+                            <p class="card-hint">Preferences are saved in this browser. Email delivery requires a configured email service.</p>
 
                             <div class="toggle-row">
                                 <div>
@@ -288,12 +289,12 @@
                                 </div>
                             </div>
 
-                            <p class="field-message" id="passwordMessage"></p>
+                            <p class="field-message" id="passwordMessage" role="status" aria-live="polite"></p>
 
                         </section>
 
                         <div class="settings-actions">
-                            <span class="save-status" id="saveStatus">Saved</span>
+                            <span class="save-status" id="saveStatus" role="status" aria-live="polite">Saved</span>
                             <button type="button" class="secondary-btn" id="viewProfileBtn">View my profile</button>
                             <button type="submit" class="primary-btn">
                                 <i class="fa-solid fa-check"></i>
@@ -328,8 +329,8 @@
 
     </div>
 
-    <script src="../jscode/sidebar.js"></script>
-    <script src="../jscode/settings.js"></script>
+    <script src="../jscode/sidebar.js?v=20261125-1"></script>
+    <script src="../jscode/settings.js?v=20261125-1"></script>
 
 </body>
 </html>

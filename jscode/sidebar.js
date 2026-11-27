@@ -104,13 +104,30 @@ document.addEventListener("DOMContentLoaded", function () {
             mobileBtn.type = "button";
             mobileBtn.setAttribute("aria-label", "Open menu");
             mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            document.body.appendChild(mobileBtn);
         }
+
+        mobileBtn.setAttribute("aria-controls", "sidebar");
+        mobileBtn.setAttribute("aria-expanded", "false");
+
+        const mobileMenuBar = document.createElement("div");
+        mobileMenuBar.className = "mobile-menu-bar";
+        mobileMenuBar.appendChild(mobileBtn);
+        sidebarContainer.parentElement.insertBefore(
+            mobileMenuBar,
+            sidebarContainer.parentElement.firstChild
+        );
 
         mobileBtn.addEventListener("click", function (event) {
             event.stopPropagation();
-            sidebar.classList.add("mobile-open");
-            overlay.classList.add("show");
+
+            const isOpen = !sidebar.classList.contains("mobile-open");
+            sidebar.classList.toggle("mobile-open", isOpen);
+            overlay.classList.toggle("show", isOpen);
+            mobileBtn.setAttribute("aria-expanded", String(isOpen));
+            mobileBtn.setAttribute(
+                "aria-label",
+                isOpen ? "Close menu" : "Open menu"
+            );
         });
 
 
@@ -315,6 +332,8 @@ document.addEventListener("DOMContentLoaded", function () {
         function closeMobileSidebar() {
             sidebar.classList.remove("mobile-open");
             overlay.classList.remove("show");
+            mobileBtn.setAttribute("aria-expanded", "false");
+            mobileBtn.setAttribute("aria-label", "Open menu");
         }
 
 

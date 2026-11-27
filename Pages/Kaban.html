@@ -6,7 +6,7 @@
     <title>Project Kanban</title>
 
     <link rel="stylesheet" href="../css/kanban.css">
-    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/sidebar.css?v=20261125-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
@@ -187,7 +187,42 @@
         </div>
     </div>
 
-    <script src="../jscode/sidebar.js"></script>
+    <!-- TASK ATTACHMENTS MODAL -->
+
+    <div class="modal" id="attachmentModal" aria-hidden="true">
+        <section class="modal-box attachment-modal-box" role="dialog" aria-modal="true" aria-labelledby="attachmentTitle">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-label">TASK FILES</span>
+                    <h3 id="attachmentTitle">Attachments</h3>
+                </div>
+                <button type="button" class="modal-close" id="closeAttachmentsBtn" aria-label="Close attachments">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="attachmentForm">
+                <div class="form-group">
+                    <label for="attachmentFiles">Add files</label>
+                    <input id="attachmentFiles" type="file" multiple
+                        accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+                    <p class="attachment-help">Up to 5 files per upload, 5 MB each. PDF and image previews are supported.</p>
+                </div>
+                <p class="attachment-error" id="attachmentError" role="alert" hidden></p>
+                <div class="modal-actions">
+                    <button class="secondary-btn" type="button" id="cancelAttachmentsBtn">Close</button>
+                    <button class="primary-btn" type="submit" id="uploadAttachmentsBtn">
+                        <i class="fa-solid fa-upload"></i>
+                        Upload files
+                    </button>
+                </div>
+            </form>
+
+            <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <script src="../jscode/sidebar.js?v=20261125-1"></script>
     <script src="../jscode/kanban.js"></script>
 
 </body>

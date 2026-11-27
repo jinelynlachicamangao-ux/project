@@ -147,6 +147,28 @@
             gap: 34px;
         }
 
+        .nav-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .nav-menu-toggle span {
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: #ffffff;
+        }
+
         .nav-links a:not(.btn) {
             position: relative;
             font-size: 13.5px;
@@ -240,6 +262,26 @@
             background-position: center;
             background-repeat: no-repeat;
             z-index: 0;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
         }
 
         .hero-copy {
@@ -593,8 +635,33 @@
                 padding: 14px 25px;
             }
 
-            .nav-links a:not(.btn) {
+            .nav-menu-toggle {
+                display: inline-flex;
+                flex-shrink: 0;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
                 display: none;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 24px 16px;
+                background: rgba(8, 8, 43, 0.96);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.is-open {
+                display: flex;
+            }
+
+            .nav-links a:not(.btn) {
+                display: block;
+                padding: 12px 0;
             }
 
             .hero {
@@ -768,16 +835,16 @@
         </div>
 
 
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
 
-            <a href="#Home">
+            <a href="#home">
                 Home
             </a>
              <a href="#features">
                 Features
             </a>
 
-            <a href="HowItWorks.html">
+            <a href="#how-it-works">
                 How it works
             </a>
 
@@ -801,12 +868,23 @@
 
         </div>
 
+        <button class="nav-menu-toggle"
+            id="nav-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
     </nav>
 
 
     <!-- ================= HERO ================= -->
 
-    <section class="hero">
+    <section class="hero" id="home">
 
         <!-- ================= HERO IMAGE ================= -->
 
@@ -868,7 +946,7 @@
                 </a>
 
 
-                <a href="HowItWorks.html"
+                <a href="#how-it-works"
                     class="btn btn-outline btn-large">
 
                     See How It Works
@@ -1198,6 +1276,84 @@
 
     <script>
 
+        /* ================= HERO SLIDESHOW ================= */
+
+        (function () {
+
+            const slides =
+                Array.from(
+                    document.querySelectorAll(
+                        '.hero-slide'
+                    )
+                );
+
+            if (slides.length < 2) {
+                return;
+            }
+
+            let currentSlide = 0;
+
+            const showNextSlide = () => {
+
+                slides[currentSlide].classList.remove(
+                    'active'
+                );
+
+                currentSlide =
+                    (currentSlide + 1) % slides.length;
+
+                slides[currentSlide].classList.add(
+                    'active'
+                );
+
+            };
+
+            if (
+                !window.matchMedia ||
+                window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches
+            ) {
+                return;
+            }
+
+            window.setInterval(showNextSlide, 5000);
+
+        })();
+
+        /* ================= MOBILE NAVIGATION ================= */
+
+        const navMenuToggle =
+            document.getElementById('nav-menu-toggle');
+
+        const navLinks =
+            document.getElementById('nav-links');
+
+        const setNavMenuOpen = (isOpen) => {
+            navMenuToggle.setAttribute('aria-expanded', String(isOpen));
+            navMenuToggle.setAttribute(
+                'aria-label',
+                isOpen ? 'Close navigation menu' : 'Open navigation menu'
+            );
+            navLinks.classList.toggle('is-open', isOpen);
+        };
+
+        navMenuToggle.addEventListener('click', () => {
+            setNavMenuOpen(
+                navMenuToggle.getAttribute('aria-expanded') !== 'true'
+            );
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setNavMenuOpen(false));
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) {
+                setNavMenuOpen(false);
+            }
+        });
+
         /* ================= LOGIN ================= */
 
         const loginLink =
@@ -1353,6 +1509,8 @@
             if (event.key !== 'Escape') {
                 return;
             }
+
+            setNavMenuOpen(false);
 
             if (loginModal.classList.contains('open')) {
                 closeLoginModal();
